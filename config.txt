@@ -4,9 +4,9 @@
 163.5      
 1.0e6       
 150         
-0.1        
+0.001        
 /Users/ohmdsp/Documents/MATLAB/SAR-Simulator/path.txt
 /Users/ohmdsp/Documents/MATLAB/SAR-Simulator/path.txt
 /Users/ohmdsp/Documents/MATLAB/SAR-Simulator/tgtfile.txt
-/Users/ohmdsp/Documents/MATLAB/SAR-Simulator/point.txt
-/Users/ohmdsp/Documents/MATLAB/SAR-Simulator/phr.txt
+/Users/ohmdsp/Documents/MATLAB/SAR-Simulator/bout
+/Users/ohmdsp/Documents/MATLAB/SAR-Simulator/phr

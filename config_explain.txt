@@ -1,12 +1,12 @@
 10e9        % radar center frequency (Hz)
 4.015e8     % radar transmitter bandwidth (Hz)
 1.0e12      % input chirp rate (Hz/sec)
-163.5       % pulse rep rate
+163.5       % pulse rep rate (Hz)
 1.0e6       % input video a/d sample rate after deramp (Hz)
-150         % footprint (m)
-0.1         % signal to noise 
-path to tx path file (i.e., path.txt)
-path to rx path file (i.e., path.txt)
-path to tgtfile.txt
-path to point.txt
-path to phr.txt
+150         % footprint size (m)
+0.1         % noise level (standard deviation)
+directory path to tx path file (e.g., path.txt)
+directory path to rx path file (e.g., path.txt)
+directory path to target file (e.g., tgtfile.txt)
+directory path to pointing vector file (e.g., bout.txt)
+directory path to phase history file (e.g., phr)

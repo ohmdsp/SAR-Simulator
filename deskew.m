@@ -32,4 +32,4 @@ i = 1:nc;
     p1 = -s*r.^2;
     p2 = -s2*r;             % linear term needed only if using ph_stab
     p = p1+p2;
-    cbuf(1:nc,1) = cbuf(1:nc,1).*(cos(p) + i*sin(p));
+    cbuf(1:nc,1) = cbuf(1:nc,1).*(cos(p) + 1i*sin(p));

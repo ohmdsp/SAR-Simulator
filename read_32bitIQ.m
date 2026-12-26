@@ -1,7 +1,7 @@
 function im = read_32bitIQ(num_col,num_row)
 %
 % Filename:         read_32bitIQ.m
-%
+% Author:           ohmdsp
 % mod 2/21/05 -  Modified to read arbitrary sized image chip from file
 %
 % im = read_32bitIQ(num_col, num_row)
@@ -19,7 +19,8 @@ function im = read_32bitIQ(num_col,num_row)
 % im:		The complex 32-bit IQ image
 %--------------------------------------------------------------------------
 %--------------------------------------------------------------------------
-[filename, pathname] = uigetfile('*','Select image file for display');
+
+[filename, pathname] = uigetfile('*','Select complex-valued file to read');
 filename = [pathname filename];
 
 if( num_col<0 ) 
@@ -40,7 +41,8 @@ im = zeros(num_row,num_col);
 fseek(fp,0,'bof');
 
 data = fread(fp,sp,'float32');     
-imc = data(1:2:end,1) +j*data(2:2:end,1);
+imc = data(1:2:end,1) + 1i*data(2:2:end,1);
 im = reshape(imc,Ncol,Ncol);
 fclose(fp); 
+disp(' ');
 

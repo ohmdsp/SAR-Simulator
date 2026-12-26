@@ -1,45 +1,52 @@
 # SAR-Simulator
-Matlab code for simulating a synthetic aperture collection. 
-This code can be used to understand and generate the simulations in the 
-textbook Spotlight-Mode Synthetic Aperture Radar: A Signal Processing Approach. 
 
-<img src="phd_circle.jpg" alt="Demo" width="600"/>
+MATLAB code for simulating a spotlight-mode synthetic aperture radar (SAR)
+collection of point targets, monostatic or bistatic, and forming the image.
+It can be used to work through the simulations in the textbook
+*Spotlight-Mode Synthetic Aperture Radar: A Signal Processing Approach*
+by Jakowatz et al.
 
-<img src="sar_image_circle.jpg" alt="Demo" width="800"/>
+![Phase history and image of the two circle targets](two_circles.png)
 
+![Point targets shaped like a fighter jet, and their images](jet.png)
 
+## Quick start
 
+These run without prompts and need only base MATLAB (they also run in Octave):
 
-Step 0: Build mex file gcbp_sub.c  (on linux with gcc use command 'mex gcbp_sub.c)
-
-Step 1:
-Edit the config file (config.txt) using the parameters in config_explain.txt. 
-Make sure the paths to each needed .txt file are correct. Here is how config should be setup:
-
-```
-10e9        % radar center frequency (Hz)
-4.015e8     % radar transmitter bandwidth (Hz)
-1.0e12      % input chirp rate (Hz/sec)
-163.5       % pulse rep rate (Hz)
-1.0e6       % input video a/d sample rate after deramp (Hz)
-150         % footprint size (m)
-0.1         % signal to noise ratio
-directory path to tx path file (e.g., path.txt)
-directory path to rx path file (e.g., path.txt)
-directory path to target file (e.g., tgtfile.txt)
-directory path to pointing vector file (e.g., bout.txt)
-directory path to phase history file (e.g., phr)
+```matlab
+two_circle_examples   % monostatic, FFT, layover, moving target, bistatic
+jet_example           % fighter jet, with and without Taylor weighting
 ```
 
-Step 2:
-Edit the target file (tgtfile.txt) to adjust point target amplitudes, positions 
-and velocities. Try different target configutartions when rerunning simulator.
-The target file tgtfile_circle is provided for an example.
+The scripts leave the images in the workspace. To view one:
 
-Step 3:
-If desired, edit the SAR platform path information at top of sar_simulator.m
-The path information will be saved to path.txt (or user defined name).
-Run the macro sar_simulator.m and follow the command prompts. 
-Note: There are many editable parameters in the code. Some of them have 
-been hard coded with the option to uncomment the interactive prompts.
+```matlab
+imagesc(g, g, 20*log10(abs(mono)/max(abs(mono(:)))), [-50 0]); axis xy image; colormap gray
+```
 
+- `sar_collect.m` makes the phase history. The transmitter and receiver paths can differ.
+- `sar_backproject.m` forms the image by convolution backprojection, monostatic or bistatic.
+- `make_jet_targets.m` writes `tgtfile_jet.txt`. Edit it to change the jet.
+
+## Interactive simulator
+
+**Step 0:** Build the mex file with `mex gcbp_sub.c`. In MATLAB R2018a or later,
+use the separate complex API, `mex -R2017b gcbp_sub.c`.
+
+**Step 1:** Pick a config file, `config.txt`, `config_circle.txt`, or `config_jet.txt`.
+Change the paths in it to match your computer. The lines are explained in
+`config_explain.txt`.
+
+**Step 2:** Edit the target file if you like. Each line is one point:
+`real imag x y z dx dy dz`, where the first two are the complex amplitude,
+`x y z` is the position (m), and `dx dy dz` is the motion per pulse (m).
+
+**Step 3:** Edit the platform path at the top of `sar_simulator.m` if you like,
+then run it and follow the prompts. `pathgen_curved.m` makes a curved path.
+
+This version forms monostatic images. Use `sar_backproject.m` for bistatic.
+
+## License
+
+MIT

@@ -1,0 +1,12 @@
+10e9        
+4.015e8     
+1.0e12      
+163.5      
+1.0e6       
+150         
+0.001        
+/Users/ohmdsp/Documents/MATLAB/SAR-Simulator/path.txt
+/Users/ohmdsp/Documents/MATLAB/SAR-Simulator/path.txt
+/Users/ohmdsp/Documents/MATLAB/SAR-Simulator/tgtfile_circle.txt
+/Users/ohmdsp/Documents/MATLAB/SAR-Simulator/bout
+/Users/ohmdsp/Documents/MATLAB/SAR-Simulator/phd
